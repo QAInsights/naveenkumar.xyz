@@ -39,6 +39,10 @@
       "destination": "https://prompticon-site.vercel.app/"
     },
     {
+      "source": "/prompticon/packs/",
+      "destination": "https://prompticon-site.vercel.app/packs/index.html"
+    },
+    {
       "source": "/prompticon/:path*",
       "destination": "https://prompticon-site.vercel.app/:path*"
     },
