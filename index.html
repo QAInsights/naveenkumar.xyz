@@ -39,10 +39,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:ital,wght@0,400..800;1,400..800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="js/script.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
-    <!-- for the chat widget (its fonts load from the consolidated Google Fonts link above) -->
-    <link href="https://qainsights.github.io/rag-qainsights-chat/styles.css" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
-
 </head>
 <body>
     <div class="parent-container">
@@ -117,44 +113,5 @@
 
     </script>
 
-    <!-- QAInsights Chat Widget -->
-    <div id="dosa-chat-root">
-      <button id="dosa-bubble" aria-label="Open chat">
-        <div id="dosa-badge"></div>
-      </button>
-      <div id="dosa-window" role="dialog" aria-label="Chat with QAInsights assistant">
-        <div id="dosa-header">
-          <div class="dosa-avatar">QA</div>
-          <div class="dosa-header-info">
-            <div class="dosa-header-name">QAInsights Knowledge Base</div>
-            <div class="dosa-header-status">
-              <div class="dosa-status-dot"></div>
-              <span>ONLINE</span>
-            </div>
-          </div>
-          <button id="dosa-theme-btn" title="Toggle theme">DARK MODE</button>
-          <button id="dosa-clear-btn" title="Clear chat history">RESET</button>
-        </div>
-        <div id="dosa-messages">
-          <div class="dosa-welcome">
-            <div class="dosa-welcome-icon"></div>
-            <h3>QUERY EXAMPLES</h3>
-          </div>
-          <div class="dosa-suggestions">
-            <button class="dosa-suggestion-btn">Who is the author of this blog?</button>
-            <button class="dosa-suggestion-btn">Tell me about QAInsights</button>
-            <button class="dosa-suggestion-btn">What are the main topics covered?</button>
-          </div>
-        </div>
-        <div id="dosa-input-area">
-          <div id="dosa-input-row">
-            <textarea id="dosa-input" placeholder="$ query QAInsights knowledge base..." rows="1"></textarea>
-            <button id="dosa-send" aria-label="Send"></button>
-          </div>
-          <div id="dosa-footer-note">RAG-powered by QAInsights Knowledge Base</div>
-        </div>
-      </div>
-    </div>
-    <script src="https://qainsights.github.io/rag-qainsights-chat/chat.js"></script>
 </body>
 </html>
