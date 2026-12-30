@@ -131,7 +131,7 @@ def render_sidebar(connect, projects, aistack):
 def replace_between(document, start, end, content):
     pattern = re.escape(start) + r".*?" + re.escape(end)
     replacement = start + content + end
-    updated, count = re.subn(pattern, replacement, document, count=1, flags=re.DOTALL)
+    updated, count = re.subn(pattern, lambda _: replacement, document, count=1, flags=re.DOTALL)
     if count != 1:
         raise RuntimeError(f"Could not replace static content marker {start}")
     return updated
