@@ -36,12 +36,8 @@ document.addEventListener('DOMContentLoaded', async function() {
         });
     }
 
-    // Load all content
-    await loadYamlFile();
-    await loadConnectYamlFile();
-    await loadProjectsYamlFile();
-    await loadAiStackJsonFile();
-    await loadHeaderJson();
+    // Load all content after every data file is available, so a partial failure keeps the static fallback intact
+    await loadSiteContent();
     
     // Load RSS feed after other content is loaded
     checkAndRefreshRSSFeed();
@@ -49,54 +45,56 @@ document.addEventListener('DOMContentLoaded', async function() {
     displayCopyright();
 });
 
-const loadYamlFile = async () => {
-    try {
-        const response = await fetch('data/me.yaml');
-        const yamlText = await response.text();
-        const data = jsyaml.load(yamlText);
-        // Display About
-        displayAbout("about", data.about);
-        displayStack("stack", data.stack);
-        displayExperience("experience", data.experience);
-        displayEducation("education", data.education);
-        displayCertifications("certifications", data.certifications);
-        return data;
-    } catch (error) {
-        console.error('Error loading YAML:', error);
+const fetchText = async (path) => {
+    const response = await fetch(path);
+    if (!response.ok) {
+        throw new Error(`Could not load ${path}`);
     }
+    return response.text();
 };
 
-// Call the function
-// loadYamlFile();
-
-const loadConnectYamlFile = async () => {
+const loadSiteContent = async () => {
     try {
-        const response = await fetch('data/connect.yaml');
-        const yamlText = await response.text();
-        const data = jsyaml.load(yamlText);
-        displayConnect("connect", data.connect);
-         return data;
+        const [meYaml, connectYaml, projectsYaml, aiStackJson, headerJson] = await Promise.all([
+            fetchText('data/me.yaml'),
+            fetchText('data/connect.yaml'),
+            fetchText('data/projects.yaml'),
+            fetchText('data/aistack.json'),
+            fetchText('data/head.json')
+        ]);
+
+        const me = jsyaml.load(meYaml);
+        const connect = jsyaml.load(connectYaml).connect;
+        const projects = jsyaml.load(projectsYaml).projects;
+        const aiStack = JSON.parse(aiStackJson).aistack;
+        const header = JSON.parse(headerJson);
+
+        const contentElement = document.getElementsByClassName('content-yaml')[0];
+        if (contentElement) {
+            contentElement.replaceChildren();
+            displayAbout("about", me.about);
+            displayStack("stack", me.stack);
+            displayExperience("experience", me.experience);
+            displayEducation("education", me.education);
+            displayCertifications("certifications", me.certifications);
+        }
+
+        const sidebarElement = document.getElementsByClassName('social-sidebar')[0];
+        if (sidebarElement) {
+            sidebarElement.replaceChildren();
+            displayConnect("connect", connect);
+            displayProjects("projects", projects);
+            displayAiStack("ai stack", aiStack);
+        }
+
+        const headerElement = document.getElementsByClassName('header')[0];
+        if (headerElement) {
+            displayHeader(headerElement, header);
+        }
     } catch (error) {
-        console.error('Error loading YAML:', error);
+        console.error('Error loading site content:', error);
     }
 };
-
-// loadConnectYamlFile();
-
-const loadProjectsYamlFile = async () => {
-    try {
-        const response = await fetch('data/projects.yaml');
-        const yamlText = await response.text();
-        const data = jsyaml.load(yamlText);
-        displayProjects("projects", data.projects);
-         return data;
-    } catch (error) {
-        console.error('Error loading YAML:', error);
-    }
-
-};
-
-// loadProjectsYamlFile();
 
 function displayProjects(key, value) {
     const parentElement = document.getElementsByClassName('social-sidebar')[0];
@@ -150,20 +148,6 @@ function displayConnect(key, value) {
     // add a blank line
     parentElement.appendChild(document.createElement('br'));
 }
-
-const loadAiStackJsonFile = async () => {
-    try {
-        const response = await fetch('data/aistack.json');
-        const jsonText = await response.text();
-        const data = JSON.parse(jsonText);
-        displayAiStack("ai stack", data.aistack);
-        return data;
-    } catch (error) {
-        console.error('Error loading AI stack JSON:', error);
-    }
-};
-
-// loadAiStackJsonFile();
 
 function displayAiStack(key, value) {
     const parentElement = document.getElementsByClassName('social-sidebar')[0];
@@ -460,31 +444,19 @@ const loadBlogYamlFile = async () => {
 // Call the function to load blog data
 // loadBlogYamlFile();
 
-// Read header JSON
-const loadHeaderJson = async () => {
-    try {
-       const response = await fetch('data/head.json');
-       const jsonText = await response.text();
-       const data = JSON.parse(jsonText);
-       const preHeader = document.getElementsByClassName('header')[0];  
-       preHeader.classList.add('header-json'); 
-       const contentDiv = document.createElement('div');
-       contentDiv.style.flex = '1';
-       contentDiv.style.textAlign = 'center';
-       
-       // Render structured HTML with the name wrapped for styling
-       Object.entries(data).forEach(([key, value]) => {
-         contentDiv.innerHTML += `<div><span class="string">${key}:</span> <span class="header-name">${value}</span></div>`;
-       });
-       
-       preHeader.appendChild(contentDiv);
-     } catch (error) {
-        console.error('Error loading JSON:', error);
-    }        
-     
-};
+function displayHeader(preHeader, data) {
+    preHeader.replaceChildren();
+    preHeader.classList.add('header-json');
+    const contentDiv = document.createElement('div');
+    contentDiv.style.flex = '1';
+    contentDiv.style.textAlign = 'center';
 
-// loadHeaderJson();
+    Object.entries(data).forEach(([key, value]) => {
+        contentDiv.innerHTML += `<div><span class="string">${key}:</span> <span class="header-name">${value}</span></div>`;
+    });
+
+    preHeader.appendChild(contentDiv);
+}
 
  
 function displayCopyright() {

@@ -1,9 +1,44 @@
-# dosa.dev
+# NaveenKumar Namachivayam
 
-> Personal site of NaveenKumar N (QAInsights): performance engineering, AI tooling and open-source Chrome extensions.
+> I am a full stack developer. I build stuff. I know nothing.
 
-## Links
+NaveenKumar Namachivayam is a Software Developer and Performance Engineer with expertise in Java, JavaScript, and Performance Testing. His personal site is https://dosa.dev/.
 
-- [Prompticon](https://dosa.dev/prompticon/): free, open-source (MIT) Chrome extension that adds a customizable quick-reply toolbar above the composer in ChatGPT, Claude, Gemini, Grok, Mistral Le Chat, Qwen Chat, Meta AI and DeepSeek; 100% client-side with zero tracking
-- [QAInsights](https://qainsights.com): performance testing tools and JMeter resources
-- [GitHub QAInsights](https://github.com/QAInsights): open-source projects including the Prompticon source code
+## Work
+
+- Feather Wand: https://www.jmeter.ai/
+- Achu: https://achu.app
+- I am speed: https://iamspeed.dev
+- Guess The Speed: https://guessthespeed.com
+- Prompticon: https://chromewebstore.google.com/detail/prompticon/niofgdlmoogjllonnpdhmajdginmcnke
+- Northlight: https://photo.dosa.dev
+- PerfAtlas: https://plugins.jmeter.ai
+- Modern JMeter Docs: https://docs.jmeter.ai
+- Kel: https://kel.qainsights.com/
+- Hamster: https://hamster.qainsights.com/
+- JMeter Docker Image: https://hub.docker.com/r/qainsights/jmeter
+- JMeter Docker Extension: https://hub.docker.com/extensions/qainsights/jmeter-docker-extension
+- Clip It!: https://chromewebstore.google.com/detail/clip-it/dmacanhpegjjgmicfbinaafcnjaigecf
+- Confetti Celebrations: https://chromewebstore.google.com/detail/confetti-celebrations/jlnaaichmlfhooionenmhdnimhdmoijb
+- Quick Links: https://chromewebstore.google.com/detail/quick-links/jcpngbilapanldphljagkbkjkmkmeiii
+- Salesforce Turbo Link: https://chromewebstore.google.com/detail/salesforce-turbo-link/nfdefnkljkgcafhicidcdhdkffblpiml
+- DashBuster: https://chromewebstore.google.com/detail/dashbuster/pnfhimkhinoecknjhlggdbgoajcogfll
+- MetaHide: https://chromewebstore.google.com/detail/metahide/hodomjpjmaifjigbaobgabhpgkhifpib
+- Valluvar AI: https://huggingface.co/spaces/qainsights/valluvar-or-ai
+
+## Experience
+
+- Salesforce: Software Developer, 2021 - Present
+- Ascendum Solutions: Performance Engineer, 2019 - 2021
+- Kaplan: Performance Engineer, 2019 - 2019
+- Infosys Limited: Technical Test Lead, 2006 - 2019
+
+## Reach NaveenKumar
+
+- Blog: https://qainsights.com/
+- GitHub: https://github.com/qainsights
+- YouTube: https://www.youtube.com/@qainsights
+- LinkedIn: https://linkedin.com/in/naveenkumarn
+- X: https://x.com/qainsights
+- Email: mailto:naveenkumar-at-qain-dot-si
+- Resume: https://app.rezi.ai/s/naveenkumar

@@ -36,12 +36,20 @@ A modern, responsive portfolio website built with HTML, CSS, and JavaScript. Fea
 
 ## 📝 Updating Content
 
-Content is managed through YAML files:
+Content is managed through YAML and JSON files in `data/`:
 
-1. Edit `yaml/me.yaml` to update:
+1. Edit `data/me.yaml` to update:
+   - About
    - Experience
    - Education
    - Skills
-   - Projects
+   - Certifications
+2. Edit `data/projects.yaml`, `data/connect.yaml`, `data/aistack.json`, or `data/head.json` for the other sections.
+3. Render the static HTML fallback:
+   ```bash
+   pip install -r requirements.txt
+   python3 scripts/build.py
+   ```
+4. Commit the updated data files and generated `index.html`.
 
-2. Images can be added to the `images/` directory
+Images can be added to the `images/` directory
