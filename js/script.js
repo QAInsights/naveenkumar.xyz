@@ -54,6 +54,10 @@ const loadYamlFile = async () => {
         const response = await fetch('data/me.yaml');
         const yamlText = await response.text();
         const data = jsyaml.load(yamlText);
+        const parentElement = document.getElementsByClassName('content-yaml')[0];
+        if (parentElement) {
+            parentElement.replaceChildren();
+        }
         // Display About
         displayAbout("about", data.about);
         displayStack("stack", data.stack);
@@ -74,6 +78,10 @@ const loadConnectYamlFile = async () => {
         const response = await fetch('data/connect.yaml');
         const yamlText = await response.text();
         const data = jsyaml.load(yamlText);
+        const parentElement = document.getElementsByClassName('social-sidebar')[0];
+        if (parentElement) {
+            parentElement.replaceChildren();
+        }
         displayConnect("connect", data.connect);
          return data;
     } catch (error) {
@@ -466,7 +474,8 @@ const loadHeaderJson = async () => {
        const response = await fetch('data/head.json');
        const jsonText = await response.text();
        const data = JSON.parse(jsonText);
-       const preHeader = document.getElementsByClassName('header')[0];  
+       const preHeader = document.getElementsByClassName('header')[0];
+       preHeader.replaceChildren();
        preHeader.classList.add('header-json'); 
        const contentDiv = document.createElement('div');
        contentDiv.style.flex = '1';
